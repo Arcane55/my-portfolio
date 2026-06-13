@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: 800;
+            color: #333 !important;
+            font-size: 1.3rem;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #555 !important;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ee7752, #e73c7e);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #ee7752 !important;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 100px 20px;
+            text-align: center;
+            margin: 40px 0;
+            border-radius: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero h1 {
+            background: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 3rem;
+        }
+        .hero p {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 4rem;
+            box-shadow: 0 20px 40px rgba(231, 60, 126, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .section-title {
+            background: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+        .skill-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            margin: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(231, 60, 126, 0.2);
+            cursor: pointer;
+        }
+        .skill-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(231, 60, 126, 0.35);
+        }
+        .project-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 5px solid transparent;
+            border-image: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%) 1;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        .project-card:hover {
+            transform: translateX(8px) translateY(-5px);
+            box-shadow: 0 20px 50px rgba(231, 60, 126, 0.2);
+        }
+        .project-card:hover:before {
+            left: 100%;
+        }
+        .project-title {
+            background: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        .project-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .project-tech {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 600;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .contact-method:hover {
+            background: rgba(238, 119, 82, 0.05);
+            transform: translateX(5px);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ee7752 0%, #e73c7e 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 20px;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 25px rgba(231, 60, 126, 0.3);
+            transition: all 0.3s ease;
+        }
+        .contact-method:hover .contact-icon {
+            transform: scale(1.1);
+        }
+        .contact-link {
+            color: #ee7752;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .contact-link:after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ee7752, #e73c7e);
+            transition: width 0.3s ease;
+        }
+        .contact-link:hover {
+            color: #e73c7e;
+        }
+        .contact-link:hover:after {
+            width: 100%;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+        .container-lg {
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-lg">
+        <div id="about" class="hero">
+            <div class="avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>Hi, I'm a Frontend developer (Beginner)</h1>
+            <p>Crafting beautiful & functional digital solutions</p>
+            <p class="text-muted mt-3" style="font-size: 0.95rem;">Frontend Development • Problem Solver • Tech Enthusiast</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-lg">
+        <!-- Skills Section -->
+        <div id="skills" class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i> Skills
+            </h2>
+            <div></div>
+                <span class="skill-badge">React</span>
+                <span class="skill-badge">Javascript</span>
+                <span class="skill-badge">HTML/CSS</span>
+                <span class="skill-badge">Responsive Design</span>
+                <span class="skill-badge">Problem Solving</span>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div id="projects" class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-briefcase"></i> Projects
+            </h2>
+
+            <div class="project-card">
+                <div class="project-title">Personal Portfolio Website</div>
+                <div class="project-description">A responsive portfolio showcasing my work, skills, and experience. Features smooth scrolling navigation and clean design.</div>
+                <div class="project-tech"><strong>Tech:</strong> HTML, CSS, Bootstrap, JavaScript</div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">Steakhouse Restaurant website</div>
+                <div class="project-description">A modern, responsive website for a steakhouse restaurant, featuring menu display, online reservation system, and contact information.</div>
+                <div class="project-tech"><strong>Tech:</strong> HTML, CSS, JavaScript, Bootstrap</div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-envelope"></i> Get in Touch
+            </h2>
+            <p class="text-muted mb-4">Feel free to reach out! I'd love to hear from you.</p>
+
+            <div class="contact-method">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <strong>Email:</strong>
+                    <a href="mailto:eslikipkoech@gmail.com" class="contact-link ms-2">eslikipkoech@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="contact-method">
+                <div class="contact-icon">
+                    <i class="fab fa-github"></i>
+                </div>
+                <div>
+                    <strong>GitHub:</strong>
+                    <a href="https://github.com/Arcane55" class="contact-link ms-2">github.com/Arcane55</a>
+                </div>
+            </div>
+
+            <div class="contact-method">
+                <div class="contact-icon">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+                <div>
+                    <strong>LinkedIn:</strong>
+                    <a href="https://linkedin.com/in/esli-kipkoech" class="contact-link ms-2">linkedin.com/in/esli-kipkoech</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 My Profile. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
